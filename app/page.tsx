@@ -2,7 +2,6 @@ import Link from "next/link";
 import { createWorkspaceAction } from "./actions";
 import { currentWorkspace } from "@/lib/session";
 import { SAMPLE_SLUG } from "@/lib/seed";
-import { DEMO_KEY } from "@/lib/workspaces";
 import { Wordmark } from "@/components/Logo";
 
 export const dynamic = "force-dynamic";
@@ -53,7 +52,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
           </p>
 
           {ws ? (
-              <Link href="/dashboard" className="mt-8 inline-block rounded-xl bg-ink-600 px-6 py-3.5 font-bold text-white hover:bg-ink-700">
+            <Link href="/dashboard" className="mt-8 inline-block rounded-xl bg-ink-600 px-6 py-3.5 font-bold text-white hover:bg-ink-700">
               Open your dashboard
             </Link>
           ) : (
