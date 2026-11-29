@@ -54,7 +54,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
 
           {ws ? (
             <Link href="/dashboard" className="mt-8 inline-block rounded-xl bg-ink-600 px-6 py-3.5 font-bold text-white hover:bg-ink-700">
-              Open {ws.key === DEMO_KEY ? "the demo" : ws.name}
+              Open {ws.key === DEMO_KEY ? "Open your dashboard" : ws.name}
             </Link>
           ) : (
             <form action={createWorkspaceAction} className="mt-8 flex max-w-md flex-col gap-2 sm:flex-row">
