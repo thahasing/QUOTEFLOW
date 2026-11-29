@@ -53,7 +53,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
           </p>
 
           {ws ? (
-            <Link href="/dashboard" className="mt-8 inline-block rounded-xl bg-ink-600 px-6 py-3.5 font-bold text-white hover:bg-ink-700">
+              <Link href="/dashboard" className="mt-8 inline-block rounded-xl bg-ink-600 px-6 py-3.5 font-bold text-white hover:bg-ink-700">
               Open your dashboard
             </Link>
           ) : (
