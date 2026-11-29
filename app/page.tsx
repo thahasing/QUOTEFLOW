@@ -32,11 +32,10 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
         <nav className="flex items-center gap-1 text-sm font-semibold sm:gap-3">
           <a href="#how" className="hidden rounded-lg px-3 py-2 text-graphite-700 hover:bg-white sm:inline">How it works</a>
           <a href="#pricing" className="hidden rounded-lg px-3 py-2 text-graphite-700 hover:bg-white sm:inline">Pricing</a>
-          {ws ? (
-            <Link href="/dashboard" className="rounded-lg bg-ink-600 px-4 py-2 text-white hover:bg-ink-700">Open dashboard</Link>
-          ) : (
-            <Link href="/demo" className="rounded-lg bg-white px-4 py-2 text-graphite-900 ring-1 ring-line hover:ring-graphite-400">Try the demo</Link>
+          {ws && (
+            <Link href="/dashboard" className="rounded-lg px-3 py-2 text-ink-600 hover:bg-white">My dashboard</Link>
           )}
+          <Link href="/demo" className="rounded-lg bg-white px-4 py-2 text-graphite-900 ring-1 ring-line hover:ring-graphite-400">Try the demo</Link>
         </nav>
       </header>
 
@@ -51,17 +50,11 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
             it or asks for changes. No PDFs, no chasing on WhatsApp.
           </p>
 
-          {ws ? (
-            <Link href="/dashboard" className="mt-8 inline-block rounded-xl bg-ink-600 px-6 py-3.5 font-bold text-white hover:bg-ink-700">
-              Open your dashboard
-            </Link>
-          ) : (
-            <form action={createWorkspaceAction} className="mt-8 flex max-w-md flex-col gap-2 sm:flex-row">
-              <label htmlFor="biz" className="sr-only">Your business name</label>
-              <input id="biz" name="name" required maxLength={80} placeholder="Your business name" className="field !py-3.5 !text-base sm:flex-1" />
-              <button className="rounded-xl bg-ink-600 px-6 py-3.5 font-bold text-white hover:bg-ink-700">Start free</button>
-            </form>
-          )}
+          <form action={createWorkspaceAction} className="mt-8 flex max-w-md flex-col gap-2 sm:flex-row">
+            <label htmlFor="biz" className="sr-only">Your business name</label>
+            <input id="biz" name="name" required maxLength={80} placeholder="Your business name" className="field !py-3.5 !text-base sm:flex-1" />
+            <button className="rounded-xl bg-ink-600 px-6 py-3.5 font-bold text-white hover:bg-ink-700">Start free</button>
+          </form>
           {error === "workspace" && <p className="mt-2 text-sm font-medium text-ochre-700">That workspace link isn&apos;t valid. Start a new one or open the demo.</p>}
           <p className="mt-4 text-sm text-graphite-500">
             No signup or card. You can also{" "}
